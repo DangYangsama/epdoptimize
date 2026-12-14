@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epdoptimize-py"
+version = "0.1.0"
+description = "Python wrapper invoking epdoptimize's original JS/WASM e-paper dithering algorithms"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=9.0.0",
+]
+
+[project.scripts]
+epdoptimize-py = "epdoptimize_py.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["epdoptimize_py*"]
+
+[tool.setuptools.package-data]
+epdoptimize_py = ["bridge.mjs"]
